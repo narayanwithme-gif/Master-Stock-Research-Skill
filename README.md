@@ -40,7 +40,7 @@ It separates a low share price from small market capitalization and from an unde
 1. Read the [portable skill instructions](SKILL.md).
 2. Choose **discover candidates**, **research a company**, or **compare a shortlist**.
 3. Provide a **country or exchange** and **investment horizon**. The workflow asks if either is missing.
-4. Pick [tool-enabled or manual mode](#choose-your-setup). Manual mode works with user-supplied filings and CSVs.
+4. Pick [tool-enabled or manual mode](#choose-your-setup). The optional Python runtime retrieves SEC issuer filings/XBRL, downloads selected official NSE/BSE filing URLs, and checks manual CSVs.
 5. Review the cited evidence, data-quality flags, and [report template](references/report-template.md).
 
 > **Project homepage:** [Open the premium workflow guide](https://narayanwithme-gif.github.io/Master-Stock-Research-Skill/). Browse the [repository](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill) for source, issues, and releases.
@@ -64,6 +64,20 @@ Compare companies using the same reporting periods, currency, and market-data cu
 | **Tool-enabled** | A host with browsing, file access, and any optional provider tools you choose | Locate official filings, inspect supplied files, and cite dated market data. The host—not the skill—supplies these capabilities. |
 | **Manual** | Official filings plus CSVs matching the [data contract](references/data-contract.md) | Analyze provided evidence, check internal consistency, and report gaps without requiring live connections. |
 
+### Run the optional research runtime
+
+Python 3.10+; runtime uses only the standard library. From the repository root:
+
+```powershell
+python -m research_runtime.cli --help
+$env:SEC_USER_AGENT = "Your Project Name contact you@example.org"
+python -m research_runtime.cli sec-issuer NWPX --out evidence/nwpx.json --report evidence/nwpx.md
+python -m research_runtime.cli exchange-filing "https://www.bseindia.com/.../filing.pdf" --out-dir evidence/india
+python -m research_runtime.cli preflight-csv prices prices.csv --out evidence/prices-preflight.json
+```
+
+Use a real contact address in `SEC_USER_AGENT`, as required by SEC automated access guidance. The SEC adapter retrieves the SEC ticker directory, submissions history, and company XBRL facts. The NSE/BSE adapter downloads only a filing URL you select from the exchange; it does not crawl exchange pages or interpret the filing. Runtime output is a research input with limitations, not a completed recommendation. See [runtime and adapter guide](references/runtime.md).
+
 <details>
 <summary><strong>Platform setup: ChatGPT, Claude, Gemini, Hermes, and Ollama</strong></summary>
 <br>
@@ -76,9 +90,12 @@ Follow the platform-specific installation and capability notes in [`references/p
 | Guide | Use it for |
 |---|---|
 | [`SKILL.md`](SKILL.md) | Portable core instructions and mode routing |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release history |
 | [`references/screening-criteria.md`](references/screening-criteria.md) | Configurable thresholds and evidence-based flags |
 | [`references/source-adapters.md`](references/source-adapters.md) | US SEC EDGAR and India NSE/BSE sources; provider extension contract |
 | [`references/data-contract.md`](references/data-contract.md) | CSV fields for manual analysis and provider adapters |
+| [`references/runtime.md`](references/runtime.md) | Executable CLI, live adapters, output contract, and extension points |
+| [`research_runtime/`](research_runtime/) | Standard-library SEC and exchange-filing adapters plus manual-input preflight |
 | [`schemas/`](schemas/) | Machine-readable request and CSV-row JSON Schemas |
 | [`fixtures/`](fixtures/) | Synthetic valid and edge-case request/data fixtures |
 | [`references/platform-setup.md`](references/platform-setup.md) | ChatGPT, Claude, Gemini, Hermes Agent, and Ollama setup |
@@ -101,12 +118,12 @@ Primary sources take priority: regulator filings, audited financial statements, 
 
 ## CI and compatibility
 
-GitHub Actions validates schemas, representative valid/invalid inputs, stale-price/liquidity/conflict checks, skill metadata, links, assets, issue forms, the PR template, support/funding statement, community documents, and homepage accessibility on each push and pull request. The compatibility guide distinguishes automated package checks from real platform smoke tests and untested platform-native integrations. Read the [CI workflow and platform evidence](validation/scenarios.md).
+GitHub Actions validates schemas, representative valid/invalid inputs, runtime adapter unit tests, stale-price/liquidity/conflict checks, skill metadata, links, assets, issue forms, the PR template, support/funding statement, community documents, and homepage accessibility on each push and pull request. The compatibility guide distinguishes automated package checks from real platform smoke tests and untested platform-native integrations. Read the [CI workflow and platform evidence](validation/scenarios.md).
 
-Current release: [v1.1.2](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest) · [latest CI run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml)
+Current release: [v1.2.0](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest) · [latest CI run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml)
 
 ## License and scope
 
-The research core is Markdown with no runtime dependencies. It includes no executable code from the reviewed trading repositories. Licensed under MIT; see [`LICENSE`](LICENSE) and the [reuse and attribution notes](references/reuse-and-attribution.md).
+The research workflow remains portable Markdown. An optional Python standard-library runtime is provided for evidence retrieval and CSV preflight; it includes no executable code from the reviewed trading repositories. Licensed under MIT; see [`LICENSE`](LICENSE) and the [reuse and attribution notes](references/reuse-and-attribution.md).
 
 This skill screens and explains evidence. It does not place orders, connect to brokerages, produce entry or exit signals, or treat a low share price as proof of value.

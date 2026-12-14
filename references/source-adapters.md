@@ -4,6 +4,8 @@ The core workflow is market-neutral. Source adapters provide evidence and transl
 
 ## United States
 
+The optional built-in runtime implements an SEC ticker-directory + submissions + XBRL companyfacts adapter. See [`runtime.md`](runtime.md). It is a filings/fundamentals retrieval path, not a quote feed.
+
 1. Resolve ticker to legal issuer and CIK; identify share class and exchange listing.
 2. Use [SEC EDGAR filings](https://www.sec.gov/edgar/search/) for 10-K/10-Q/8-K, proxy statements, registration statements, and ownership filings. Use the [SEC submissions and XBRL APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) for filing history and company facts; verify material facts in the filing itself. SEC's public data APIs do not require an API key; follow its published access policy and identify automated requests appropriately.
 3. Use the issuer's investor relations reports as a navigation copy, then corroborate reported fundamentals and auditor language against EDGAR.
@@ -11,6 +13,8 @@ The core workflow is market-neutral. Source adapters provide evidence and transl
 5. Treat OTC, foreign issuer, ADR, and non-SEC-reporting status as a coverage distinction; do not imply SEC coverage if absent.
 
 ## India
+
+The optional runtime downloads an explicitly selected NSE/BSE official filing URL and preserves the original bytes with a SHA-256 manifest. It does not crawl exchange pages or parse PDFs. See [`runtime.md`](runtime.md).
 
 1. Resolve the company, NSE/BSE symbols, ISIN, share class, listing segment, and any dual listing.
 2. Find annual reports, financial results, shareholding patterns, announcements, auditor reports, and corporate actions in [NSE corporate filings](https://www.nseindia.com/companies-listing/corporate-filings-announcements) and [BSE corporate filings](https://www.bseindia.com/corporates/corporatefilings.html). Use the actual filing document and label whether figures are standalone or consolidated.

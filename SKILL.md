@@ -3,7 +3,7 @@ name: master-stock-research-skill
 description: Discover, research, or compare long-term small-cap and penny-stock companies using dated primary-source evidence, transparent screens, and explicit data-quality checks. Does not execute trades.
 license: MIT
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
   author: "narayanwithme-gif"
 ---
 
@@ -17,7 +17,7 @@ Use this workflow when a user wants to discover candidates, investigate one comp
 2. Ask for the target country or exchange and investment horizon when not supplied. Do not infer them from account locale, currency, or prior unrelated work.
 3. Ask for the candidate universe or explain the available universe source. Broad screening requires a defined universe or a structured provider; search results alone do not prove exhaustive market coverage.
 4. Offer **tool-enabled mode** when this host exposes web/search, source-fetch, files, or a connected market-data provider. Otherwise use **manual mode** with supplied filings and the CSV contract. Never claim a tool was used if it is unavailable.
-5. Load [`references/screening-criteria.md`](references/screening-criteria.md), [`references/source-adapters.md`](references/source-adapters.md), and [`references/data-contract.md`](references/data-contract.md) as needed. For a finished report, use [`references/report-template.md`](references/report-template.md).
+5. Load [`references/screening-criteria.md`](references/screening-criteria.md), [`references/source-adapters.md`](references/source-adapters.md), and [`references/data-contract.md`](references/data-contract.md) as needed. The optional Python evidence runtime and exact supported adapter boundaries are in [`references/runtime.md`](references/runtime.md). For a finished report, use [`references/report-template.md`](references/report-template.md).
 
 ## Non-negotiable research rules
 
@@ -47,7 +47,7 @@ Use common periods, units, and exchange-specific market-data dates where possibl
 
 ## Tool-enabled and manual modes
 
-- **Tool-enabled:** Use only the host's actual search/browser/file/provider tools. Open primary filings, retrieve relevant sections, and preserve cited links and dates. For candidate discovery across a large universe, require a structured universe or provider; disclose the coverage boundary.
+- **Tool-enabled:** Use only the host's actual search/browser/file/provider tools. Open primary filings, retrieve relevant sections, and preserve cited links and dates. When a Python shell is available, the optional runtime can retrieve SEC filing/XBRL evidence, download explicitly selected NSE/BSE filing URLs, and preflight CSVs. For candidate discovery across a large universe, require a structured universe or provider; disclose the coverage boundary.
 - **Manual:** Accept user-supplied PDFs/HTML filings and the CSVs in [`references/data-contract.md`](references/data-contract.md). Identify unsupported file formats, missing columns, stale rows, duplicate securities, or contradictory inputs before calculating or drawing conclusions. Cite filenames and page/row references; do not imply web verification.
 
 ## Output

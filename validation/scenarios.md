@@ -8,6 +8,7 @@ GitHub Actions runs [`../.github/workflows/validate.yml`](../.github/workflows/v
 - Valid and invalid request examples for discover, research, and compare modes.
 - Direct CSV and JSON validation for universe, prices, and financial input tables.
 - Unit checks for stale/future quotes, zero-volume and below-floor observations, conflicting reported figures, and missing required periods.
+- Unit checks for SEC response normalization, missing SEC contact identification, exchange-host allowlisting and raw artifact hashes, plus manual CSV stale-price/liquidity preflight.
 - Required-section checks for both complete worked reports.
 - Agent Skill frontmatter, local Markdown links, and SVG XML parsing.
 - GitHub issue-form YAML structure, contributor and support documents, funding-status statement, PR template evidence/validation prompts, and homepage metadata/accessibility/anchors.
@@ -18,6 +19,7 @@ Run the same checks locally from the repository root:
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python scripts/validate_package.py
+python -m research_runtime.cli --help
 ```
 
 Validate user data directly:
@@ -40,6 +42,7 @@ The CI workflow uploads a short text summary as an Actions artifact. A passing C
 | Stale quote | `fixtures/manual/edge-cases.json` | `stale_price_rows` unit test | Quote is flagged by age against the supplied cutoff and maximum age. |
 | Low/zero liquidity | Same synthetic edge fixture | `low_liquidity_rows` unit test | Below-floor traded value and zero volume are separately flagged. |
 | Conflicting figures | Same synthetic edge fixture | `conflicting_financial_rows` unit test | Both values and source labels remain visible; no averaging. |
+| Runtime provider responses | `tests/test_runtime.py` deterministic mock responses | Runtime unit tests | SEC mapping retains units/periods/source links; exchange download preserves bytes; unsafe host and missing contact are rejected. Live network availability is recorded separately. |
 | Normal US and India company cases | [NWPX](../examples/us-nwpx-report.md), [D-Link India](../examples/india-dlink-report.md) | Required-section test + human source review | Dated, sourced reports cover business, screen, cash, debt, dilution, ownership, audit, liquidity, valuation, counter-case, invalidators, and verification gaps. |
 | Zero candidates | Core skill instructions | Manual policy check | Report zero and disclose universe coverage; do not silently relax thresholds. |
 
@@ -55,7 +58,12 @@ Status as of **December 14, 2026**. “Tested” is tied to named checks and evi
 
 | Capability | Status | Evidence / limit |
 |---|---|---|
-| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 9 Python unit tests, 4 schemas, Markdown links, issue forms, homepage links, and community document checks passed. See the [latest successful Actions run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml). |
+| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 15 Python unit tests, 4 schemas, Markdown links, issue forms, homepage links, and community document checks passed. See the [latest successful Actions run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml). |
+| Python runtime host integration | **Tested locally** | CLI commands ran with Python 3.11 on Windows. The package does not install a native ChatGPT/Claude/Gemini plugin or grant a model shell access. |
+| Runtime CLI and deterministic provider adapter tests | **Tested locally and in GitHub Actions** | `sec-issuer`, `exchange-filing`, and `preflight-csv`; mocked transport tests cover normalization, source retention, URL allowlist, raw hashes, and flags. CI tests do not establish live endpoint availability. |
+| Live SEC EDGAR data retrieval | **Tested** | See [`adapter-smoke-tests.md`](adapter-smoke-tests.md) for a dated, read-only retrieval and sanitized provenance. |
+| Live NSE/BSE selected-filing download | **Tested** | See [`adapter-smoke-tests.md`](adapter-smoke-tests.md); this verifies URL retrieval only, not completeness or PDF extraction. |
+| India exchange automated company facts/quote API | **Unsupported by built-in runtime** | Use the official filing links manually and bring a separately licensed provider for structured market data. No undocumented endpoints are called. |
 | ChatGPT-hosted tool-enabled smoke | **Tested in this session** | Current ChatGPT/Codex host read repository files and used web lookup to retrieve SEC/NSE and dated market-source material. This does not test the native ChatGPT Skills upload flow or another account's entitlements. |
 | ChatGPT native Skills / Project installation | **Documented but untested** | Account/workspace feature availability and upload behavior vary. |
 | Claude Desktop inline-rule smoke test | **Tested** | Fresh Windows Claude Desktop chat followed the synthetic request and compact research rules; see [`platform-tests.md`](platform-tests.md). Native skill installation, browsing, and file access remain untested. |
