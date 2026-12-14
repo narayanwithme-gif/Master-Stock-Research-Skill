@@ -54,7 +54,7 @@ Status as of **December 14, 2026**. “Tested” is tied to named checks and evi
 
 | Capability | Status | Evidence / limit |
 |---|---|---|
-| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 9 Python unit tests passed; 4 schemas, 47 Markdown links, and 5 SVG assets passed. [Successful Actions run for commit `267375b`](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/runs/49334410656); the run uploaded a validation-summary artifact. |
+| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 9 Python unit tests passed; 4 schemas, 47 Markdown links, and 5 SVG assets passed. [Successful v1.1.0 Actions run for commit `9b3daa9`](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/runs/49334813945); the run uploaded a validation-summary artifact. |
 | ChatGPT-hosted tool-enabled smoke | **Tested in this session** | Current ChatGPT/Codex host read repository files and used web lookup to retrieve SEC/NSE and dated market-source material. This does not test the native ChatGPT Skills upload flow or another account's entitlements. |
 | ChatGPT native Skills / Project installation | **Documented but untested** | Account/workspace feature availability and upload behavior vary. |
 | Claude Skills / Claude Code | **Documented but untested** | Claude Desktop was present but its window was minimized, so no valid active-chat test was completed. |
