@@ -132,12 +132,20 @@ def check_homepage():
 def check_community_docs():
     contributing = ROOT / "CONTRIBUTING.md"
     conduct = ROOT / "CODE_OF_CONDUCT.md"
-    for path in (contributing, conduct):
+    support = ROOT / "SUPPORT.md"
+    pull_request = ROOT / ".github/pull_request_template.md"
+    for path in (contributing, conduct, support, pull_request):
         if not path.exists():
             raise AssertionError(f"Required community document missing: {path.name}")
     if "contributor covenant" not in conduct.read_text(encoding="utf-8").lower():
         raise AssertionError("Code of conduct must retain Contributor Covenant attribution")
-    return 2
+    support_text = support.read_text(encoding="utf-8").lower()
+    if "funding" not in support_text or "no public funding" not in support_text:
+        raise AssertionError("Support document must state the current funding status")
+    pr_text = pull_request.read_text(encoding="utf-8").lower()
+    if "## validation" not in pr_text or "## evidence and scope" not in pr_text:
+        raise AssertionError("Pull request template must request evidence and validation details")
+    return 4
 
 
 def main():

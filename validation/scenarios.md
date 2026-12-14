@@ -10,7 +10,7 @@ GitHub Actions runs [`../.github/workflows/validate.yml`](../.github/workflows/v
 - Unit checks for stale/future quotes, zero-volume and below-floor observations, conflicting reported figures, and missing required periods.
 - Required-section checks for both complete worked reports.
 - Agent Skill frontmatter, local Markdown links, and SVG XML parsing.
-- GitHub issue-form YAML structure, contributor documents and attribution, and homepage metadata, accessibility label, and in-page links.
+- GitHub issue-form YAML structure, contributor and support documents, funding-status statement, PR template evidence/validation prompts, and homepage metadata/accessibility/anchors.
 
 Run the same checks locally from the repository root:
 
