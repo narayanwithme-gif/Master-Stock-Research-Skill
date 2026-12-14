@@ -3,7 +3,7 @@ name: master-stock-research-skill
 description: Discover, research, or compare long-term small-cap and penny-stock companies using dated primary-source evidence, transparent screens, and explicit data-quality checks. Does not execute trades.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "narayanwithme-gif"
 ---
 

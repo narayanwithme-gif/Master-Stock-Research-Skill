@@ -1,7 +1,7 @@
 # Platform Smoke Test Evidence
 
 **Test date:** 2026-12-14 (Asia/Kolkata)  
-**Package version:** 1.0.0 plus repository changes after the v1.0.0 tag  
+**Package version:** 1.1.0
 **Purpose:** Confirm a real host can use the research instructions, supplied input files, and live source tools. This is a smoke test, not a full product certification.
 
 ## Results
@@ -33,4 +33,4 @@ svg_assets: 5
 result: PASS
 ```
 
-The current automated test is tied to the host and date above. Repeat the procedure after platform, model, tool, schema, or provider changes. A native platform test should record application/model version, account surface, enabled tools, test fixture, result, and a screenshot of the visible run before it is marked tested.
+The public GitHub Actions run for commit [`267375b`](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/runs/49334410656) completed successfully and uploaded a [`validation-summary` artifact](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/runs/49334410656). Its single job completed all seven steps successfully. The current smoke test is tied to the host and date above. Repeat it after platform, model, tool, schema, or provider changes. A native platform test should record application/model version, account surface, enabled tools, test fixture, result, and a screenshot of the visible run before it is marked tested.

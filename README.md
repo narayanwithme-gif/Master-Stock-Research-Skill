@@ -6,6 +6,7 @@
   <p>
     <a href="SKILL.md"><img alt="Portable skill" src="https://img.shields.io/badge/Portable-Agent%20Skill-173B38?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-C89B55?style=for-the-badge"></a>
+    <a href="https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/narayanwithme-gif/Master-Stock-Research-Skill?style=for-the-badge&color=557C71"></a>
     <a href="references/source-adapters.md"><img alt="US and India sources" src="https://img.shields.io/badge/Markets-US%20%2B%20India-294C67?style=for-the-badge"></a>
     <a href="https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml"><img alt="CI validation" src="https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml/badge.svg"></a>
     <img alt="Research only" src="https://img.shields.io/badge/Focus-Research%20only-49566A?style=for-the-badge">
@@ -91,6 +92,8 @@ Primary sources take priority: regulator filings, audited financial statements, 
 ## CI and compatibility
 
 GitHub Actions validates schemas, representative valid/invalid inputs, stale-price/liquidity/conflict checks, skill metadata, local links, and SVG assets on each push and pull request. The compatibility guide distinguishes automated package checks from real platform smoke tests and untested platform-native integrations. Read the [CI workflow and platform evidence](validation/scenarios.md).
+
+Current release: [v1.1.0](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest) · [latest CI run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml)
 
 ## License and scope
 
