@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a reproducible problem with the skill, schemas, scripts, or documentation.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Share a minimal, reproducible example. Remove private files and account data.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version or commit
+      placeholder: v1.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Workflow mode
+      options:
+        - Discover candidates
+        - Research a company
+        - Compare a shortlist
+        - Manual input validation
+        - Platform setup
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      description: Include the app/model version and tools enabled, if relevant.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps or minimal input
+      description: Use synthetic data. Do not attach private filings or account details.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and checks
+      description: Add relevant source links, error output, or checks run.

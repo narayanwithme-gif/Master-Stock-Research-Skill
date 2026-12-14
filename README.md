@@ -43,6 +43,8 @@ It separates a low share price from small market capitalization and from an unde
 4. Pick [tool-enabled or manual mode](#choose-your-setup). Manual mode works with user-supplied filings and CSVs.
 5. Review the cited evidence, data-quality flags, and [report template](references/report-template.md).
 
+> **Project homepage:** [Open the premium workflow guide](https://narayanwithme-gif.github.io/Master-Stock-Research-Skill/). Browse the [repository](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill) for source, issues, and releases.
+
 ## Discover candidates
 
 Set transparent inclusion thresholds before screening. Define market-cap range, minimum reporting history, liquidity floor, and any exclusions. Do not use a low nominal share price as a proxy for value. Review the [screening criteria](references/screening-criteria.md) and [source adapters](references/source-adapters.md) first.
@@ -85,15 +87,21 @@ Follow the platform-specific installation and capability notes in [`references/p
 | [`examples/worked-examples.md`](examples/worked-examples.md) | Index to complete US and India research reports |
 | [`validation/scenarios.md`](validation/scenarios.md) | CI checks, scenario coverage, platform test evidence, and support status |
 
+## Community
+
+- [Contributing guide](CONTRIBUTING.md) — scope, evidence expectations, and local validation commands.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — community standards and private reporting route.
+- [Open a bug report](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/issues/new?template=bug_report.yml) or [request a feature](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/issues/new?template=feature_request.yml).
+
 ## Source standards
 
 Primary sources take priority: regulator filings, audited financial statements, and exchange disclosures. Market data must state its source, currency, exchange, and as-of date. The US and India guides start with [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [NSE filings](https://www.nseindia.com/companies-listing/corporate-filings-announcements), and [BSE corporate filings](https://www.bseindia.com/corporates/corporatefilings.html).
 
 ## CI and compatibility
 
-GitHub Actions validates schemas, representative valid/invalid inputs, stale-price/liquidity/conflict checks, skill metadata, local links, and SVG assets on each push and pull request. The compatibility guide distinguishes automated package checks from real platform smoke tests and untested platform-native integrations. Read the [CI workflow and platform evidence](validation/scenarios.md).
+GitHub Actions validates schemas, representative valid/invalid inputs, stale-price/liquidity/conflict checks, skill metadata, links, assets, GitHub issue forms, community documents, and homepage accessibility on each push and pull request. The compatibility guide distinguishes automated package checks from real platform smoke tests and untested platform-native integrations. Read the [CI workflow and platform evidence](validation/scenarios.md).
 
-Current release: [v1.1.0](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest) · [latest CI run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml)
+Current release: [v1.1.1](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest) · [latest CI run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml)
 
 ## License and scope
 

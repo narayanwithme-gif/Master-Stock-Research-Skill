@@ -5,6 +5,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 
 import yaml
@@ -73,6 +74,72 @@ def check_svg_assets():
     return len(paths)
 
 
+def check_issue_templates():
+    template_dir = ROOT / ".github/ISSUE_TEMPLATE"
+    paths = sorted(template_dir.glob("*.yml"))
+    forms = [path for path in paths if path.name != "config.yml"]
+    if not forms:
+        raise AssertionError("No GitHub issue forms found")
+    for path in paths:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise AssertionError(f"{path.relative_to(ROOT)} must contain a YAML mapping")
+        if path.name != "config.yml":
+            if not data.get("name") or not data.get("description") or not isinstance(data.get("body"), list):
+                raise AssertionError(f"{path.relative_to(ROOT)} is missing issue form metadata/body")
+            if not all(isinstance(field, dict) and field.get("type") for field in data["body"]):
+                raise AssertionError(f"{path.relative_to(ROOT)} has an invalid issue form body item")
+    return len(forms)
+
+
+class HomepageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.fragments = []
+        self.title = False
+        self.description = False
+        self.hero_alt = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if tag == "a" and attrs.get("href", "").startswith("#"):
+            self.fragments.append(attrs["href"][1:])
+        if tag == "title":
+            self.title = True
+        if tag == "meta" and attrs.get("name") == "description" and attrs.get("content"):
+            self.description = True
+        if tag == "svg" and attrs.get("aria-label"):
+            self.hero_alt = True
+
+
+def check_homepage():
+    page = ROOT / "docs/index.html"
+    if not page.exists():
+        raise AssertionError("GitHub Pages homepage docs/index.html is missing")
+    parser = HomepageParser()
+    parser.feed(page.read_text(encoding="utf-8"))
+    if not parser.title or not parser.description or not parser.hero_alt:
+        raise AssertionError("Homepage needs a title, meta description, and accessible labelled illustration")
+    broken = sorted(set(parser.fragments) - parser.ids)
+    if broken:
+        raise AssertionError("Homepage has broken in-page links: " + ", ".join(broken))
+    return len(parser.ids)
+
+
+def check_community_docs():
+    contributing = ROOT / "CONTRIBUTING.md"
+    conduct = ROOT / "CODE_OF_CONDUCT.md"
+    for path in (contributing, conduct):
+        if not path.exists():
+            raise AssertionError(f"Required community document missing: {path.name}")
+    if "contributor covenant" not in conduct.read_text(encoding="utf-8").lower():
+        raise AssertionError("Code of conduct must retain Contributor Covenant attribution")
+    return 2
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--summary-path", type=Path)
@@ -82,6 +149,9 @@ def main():
         "json_schemas": check_schemas(),
         "local_markdown_links": check_local_markdown_links(),
         "svg_assets": check_svg_assets(),
+        "github_issue_forms": check_issue_templates(),
+        "homepage_anchors": check_homepage(),
+        "community_documents": check_community_docs(),
         "result": "PASS",
     }
     report = "\n".join(f"{key}: {value}" for key, value in results.items()) + "\n"

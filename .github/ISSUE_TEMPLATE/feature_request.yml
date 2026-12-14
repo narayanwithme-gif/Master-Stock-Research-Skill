@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a research workflow, source adapter, schema, or documentation improvement.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Focus on a reusable research need and explain how a contributor can verify it.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: input
+    id: market
+    attributes:
+      label: Market or platform, if applicable
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sources and validation plan
+      description: Link primary sources and say what test or example would demonstrate success.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This request is for research and verification, not trade execution or broker integration.
+          required: true

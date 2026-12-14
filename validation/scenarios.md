@@ -10,6 +10,7 @@ GitHub Actions runs [`../.github/workflows/validate.yml`](../.github/workflows/v
 - Unit checks for stale/future quotes, zero-volume and below-floor observations, conflicting reported figures, and missing required periods.
 - Required-section checks for both complete worked reports.
 - Agent Skill frontmatter, local Markdown links, and SVG XML parsing.
+- GitHub issue-form YAML structure, contributor documents and attribution, and homepage metadata, accessibility label, and in-page links.
 
 Run the same checks locally from the repository root:
 
@@ -54,10 +55,10 @@ Status as of **December 14, 2026**. “Tested” is tied to named checks and evi
 
 | Capability | Status | Evidence / limit |
 |---|---|---|
-| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 9 Python unit tests passed; 4 schemas, 47 Markdown links, and 5 SVG assets passed. [Successful v1.1.0 Actions run for commit `9b3daa9`](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/runs/49334813945); the run uploaded a validation-summary artifact. |
+| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 9 Python unit tests, 4 schemas, Markdown links, issue forms, homepage links, and community document checks passed. See the [latest successful Actions run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml). |
 | ChatGPT-hosted tool-enabled smoke | **Tested in this session** | Current ChatGPT/Codex host read repository files and used web lookup to retrieve SEC/NSE and dated market-source material. This does not test the native ChatGPT Skills upload flow or another account's entitlements. |
 | ChatGPT native Skills / Project installation | **Documented but untested** | Account/workspace feature availability and upload behavior vary. |
-| Claude Skills / Claude Code | **Documented but untested** | Claude Desktop was present but its window was minimized, so no valid active-chat test was completed. |
+| Claude Desktop inline-rule smoke test | **Tested** | Fresh Windows Claude Desktop chat followed the synthetic request and compact research rules; see [`platform-tests.md`](platform-tests.md). Native skill installation, browsing, and file access remain untested. |
 | Gemini Skills | **Documented but untested** | No signed-in Gemini session was tested. |
 | Hermes Agent skill loading | **Documented but untested** | Hermes application was not running and no CLI command was available in this host inspection. |
 | Ollama model/tool loop | **Documented but untested** | Ollama executable was present; `ollama list` showed no registered models, so no inference or tool loop could be run. |
