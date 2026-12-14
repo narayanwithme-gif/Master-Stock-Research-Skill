@@ -24,6 +24,12 @@ Read-only smoke runs executed on **December 14, 2026** from the local runtime. T
 
 Ran `preflight-csv prices fixtures/manual/prices.csv`; result **pass**, one row, all required columns present, no freshness/liquidity warnings. The fixture is synthetic. Deterministic edge-case tests separately verify stale-date and zero-volume flags.
 
+## Alpha Vantage daily price adapter
+
+- The adapter is implemented against Alpha Vantage's documented `TIME_SERIES_DAILY` request/response shape and tested with deterministic responses, including key redaction and provider error cases.
+- A live quote was not obtained: the official demo key returned its documented demo-only notice, and no personal provider key is committed or available to CI. Use `ALPHAVANTAGE_API_KEY` with a provider-covered US/India symbol for a live run; check date freshness and terms. This feature is **documented and unit-tested, but live account access is untested**.
+- Provider documentation and terms: [API docs](https://www.alphavantage.co/documentation/), [terms](https://www.alphavantage.co/terms_of_service/).
+
 ## Reproducing the checks
 
-The SEC request needs `SEC_USER_AGENT` with an identifying name and real contact email. Run the commands in [`../references/runtime.md`](../references/runtime.md). GitHub Actions uses mocked deterministic provider responses and never contacts live providers or needs credentials.
+The SEC request needs `SEC_USER_AGENT` with an identifying name and real contact email. Alpha Vantage requests need a personal provider API key. Run the commands in [`../references/runtime.md`](../references/runtime.md). GitHub Actions uses mocked deterministic provider responses and never contacts live providers or needs credentials.

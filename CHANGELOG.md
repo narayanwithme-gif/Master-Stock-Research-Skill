@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 — 2026-12-14
+
+- Added an Alpha Vantage documented daily OHLCV adapter for user's own API key and provider-supported US/India symbols.
+- Added current-price-source guidance, provider key secrecy, EOD and coverage limits, and deterministic adapter tests.
+
 ## 1.2.0 — 2026-12-14
 
 - Added optional Python runtime with SEC ticker resolution, filings index and XBRL companyfacts retrieval, dated source links, and Markdown evidence output.

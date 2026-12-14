@@ -19,6 +19,7 @@ SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik}.json"
 SEC_FACTS = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 SEC_ARCHIVES = "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
+ALPHA_VANTAGE_QUERY = "https://www.alphavantage.co/query"
 
 FACT_TAGS = {
     "revenue": ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"),
@@ -47,7 +48,9 @@ def _get_json(url: str, user_agent: str, timeout: int = 30) -> dict[str, Any]:
                 body = zlib.decompress(body)
             return json.loads(body)
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError, OSError) as exc:
-        raise SourceError(f"GET {url} failed: {exc}") from exc
+        safe_url = re.sub(r"([?&]apikey=)[^&]+", r"\1[REDACTED]", url, flags=re.I)
+        details = re.sub(r"([?&]apikey=)[^&\s'\"]+", r"\1[REDACTED]", str(exc), flags=re.I)
+        raise SourceError(f"GET {safe_url} failed: {details}") from exc
 
 
 def _sec_user_agent(value: str | None) -> str:
@@ -163,6 +166,39 @@ def download_exchange_filing(url: str, output_dir: str | Path, timeout: int = 45
     return {"requested_url": url, "final_url": final_url, "retrieved_at": datetime.now(timezone.utc).isoformat(), "content_type": content_type,
             "bytes": len(body), "saved_as": str(target), "sha256": __import__("hashlib").sha256(body).hexdigest(),
             "note": "Raw document only; verify issuer, filing date, report period, units, and standalone/consolidated basis from the document."}
+
+
+def alpha_vantage_daily_price(symbol: str, ticker: str, exchange: str, currency: str, api_key: str | None = None) -> dict[str, Any]:
+    """Retrieve the latest available raw daily OHLCV row from Alpha Vantage."""
+    key = api_key or os.environ.get("ALPHAVANTAGE_API_KEY")
+    if not key:
+        raise SourceError("Set ALPHAVANTAGE_API_KEY or pass --api-key. The key is never written to output.")
+    if not re.fullmatch(r"[A-Z]{3}", currency.upper()):
+        raise SourceError("Provide an ISO 4217 currency code for the requested listing.")
+    query = urllib.parse.urlencode({"function": "TIME_SERIES_DAILY", "symbol": symbol, "outputsize": "compact", "apikey": key})
+    payload = _get_json(f"{ALPHA_VANTAGE_QUERY}?{query}", "Master-Stock-Research-Skill/1.2.1")
+    if "Error Message" in payload or "Information" in payload or "Note" in payload:
+        # Do not echo provider payloads: they may contain request details or operational information.
+        raise SourceError("Alpha Vantage returned an error, demo-only response, or rate-limit notice. Check the symbol, API key, entitlement, and current provider limits.")
+    series_key = next((k for k in payload if k.startswith("Time Series")), None)
+    series = payload.get(series_key, {}) if series_key else {}
+    if not isinstance(series, dict) or not series:
+        raise SourceError("Alpha Vantage response did not include daily time-series data for this symbol.")
+    as_of = max(series)
+    values = series[as_of]
+    try:
+        close = float(values["4. close"])
+        volume = int(values["5. volume"])
+        optional_prices = {field: float(values[f"{number}. {field}"]) for number, field in (("1", "open"), ("2", "high"), ("3", "low")) if f"{number}. {field}" in values}
+    except (KeyError, TypeError, ValueError) as exc:
+        raise SourceError("Alpha Vantage daily row is missing a valid close or volume.") from exc
+    safe_source_url = f"{ALPHA_VANTAGE_QUERY}?function=TIME_SERIES_DAILY&symbol={urllib.parse.quote(symbol, safe='')}&outputsize=compact"
+    row = {"ticker": ticker, "exchange": exchange, "date": as_of, "currency": currency.upper(), "close": close, "volume": volume, **optional_prices,
+           "source": "Alpha Vantage TIME_SERIES_DAILY (third-party market-data provider)", "source_url": safe_source_url,
+           "price_type": "close", "timestamp": None, "timezone": payload.get("Meta Data", {}).get("5. Time Zone"), "split_adjusted": False}
+    return {"schema_version": "1.0", "provider": "Alpha Vantage TIME_SERIES_DAILY", "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "symbol": symbol, "price_row": row, "market_data_note": "Daily as-traded close and venue volume, not an intraday or real-time quote. Currency and exchange were supplied by the caller; confirm symbol mapping and provider coverage.",
+            "provider_terms_note": "Review Alpha Vantage's current terms, market-data entitlement, retention, and redistribution rules before use."}
 
 
 def csv_preflight(path: str | Path, kind: str) -> dict[str, Any]:

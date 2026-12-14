@@ -10,6 +10,7 @@ Run from the repository root:
 python -m research_runtime.cli --help
 python -m research_runtime.cli sec-issuer NWPX --out evidence/nwpx.json --report evidence/nwpx.md
 python -m research_runtime.cli exchange-filing "https://www.bseindia.com/path/to/filing.pdf" --out-dir evidence/filings
+python -m research_runtime.cli daily-price NWPX --ticker NWPX --exchange NASDAQ --currency USD --out evidence/nwpx-price.json
 python -m research_runtime.cli preflight-csv prices prices.csv --out evidence/prices-check.json
 python -m research_runtime.cli preflight-csv financials financials.csv
 ```
@@ -34,6 +35,12 @@ python -m research_runtime.cli sec-issuer NWPX --out evidence/nwpx.json --report
 Select a specific official filing link from the [NSE corporate filing pages](https://www.nseindia.com/companies-listing/corporate-filings-announcements) or [BSE corporate filings](https://www.bseindia.com/corporates/corporatefilings.html), then pass that URL to `exchange-filing`. The adapter allows HTTPS URLs on the exchanges' domains, saves the original bytes unchanged, and records the final URL, MIME type, retrieval time, byte count, and SHA-256 digest in a manifest. Inspect the saved source for company identity, filing date, period, currency, units, audit language, and standalone/consolidated basis.
 
 This is deliberately a URL-based document fetcher. The exchange pages are browser-oriented, change over time, and do not have an equivalent documented public submissions/XBRL JSON API. The adapter does not scrape/crawl those pages, use undocumented exchange endpoints, extract facts from PDFs, or claim automatic filing completeness. For repeatable India coverage, preserve the official filing link and the retrieved artifact with your research run. Respect exchange site terms and data licensing.
+
+### Daily market prices (US and India, when provider coverage is available)
+
+The `daily-price` adapter calls Alpha Vantage's documented `TIME_SERIES_DAILY` endpoint and returns its latest available as-traded daily close and volume in a normalized price row. Obtain and provide your own key via the `ALPHAVANTAGE_API_KEY` environment variable; the CLI deliberately does not accept API keys as command-line arguments. The provider symbol must match Alpha Vantage's catalog for the specific listing; supply your own normalized ticker, exchange, and ISO 4217 currency so venue and currency remain explicit. The tool never puts the key in its output/source URL or network error message. It reports an end-of-day bar, not an intraday or real-time quote; check the returned session date for staleness. See [official API documentation](https://www.alphavantage.co/documentation/) and [provider terms](https://www.alphavantage.co/terms_of_service/).
+
+Alpha Vantage documents global equities and daily OHLCV but coverage and real-time/delayed entitlements vary. Its terms grant personal, non-commercial use by default unless otherwise agreed. Review current rate limits, licensing, retention, and redistribution terms before use; do not redistribute provider data based only on these examples. Without a key or supported symbol, use a licensed provider of your choice or the manual CSV path. This optional provider has deterministic unit coverage; live key-based availability depends on the user's account and entitlement.
 
 ### Manual CSV adapter
 

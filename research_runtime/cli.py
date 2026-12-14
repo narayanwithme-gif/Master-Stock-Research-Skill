@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .providers import SourceError, csv_preflight, download_exchange_filing, sec_company
+from .providers import SourceError, alpha_vantage_daily_price, csv_preflight, download_exchange_filing, sec_company
 
 
 def _write_json(data: Any, path: str | None) -> None:
@@ -55,6 +55,12 @@ def main(argv: list[str] | None = None) -> int:
     sec.add_argument("--out", default="evidence/issuer.json"); sec.add_argument("--report", default="evidence/issuer-evidence.md")
     fetch = sub.add_parser("exchange-filing", help="Download an explicitly selected official NSE/BSE filing as an unchanged artifact")
     fetch.add_argument("url"); fetch.add_argument("--out-dir", default="evidence/exchange-filings"); fetch.add_argument("--manifest", default="evidence/exchange-download.json")
+    price = sub.add_parser("daily-price", help="Fetch the latest Alpha Vantage daily close and venue volume")
+    price.add_argument("symbol", help="Provider symbol, such as IBM or a provider-verified international symbol")
+    price.add_argument("--ticker", required=True, help="Your normalized ticker used in the research CSV")
+    price.add_argument("--exchange", required=True, help="Specific listing venue; do not merge venue volumes")
+    price.add_argument("--currency", required=True, help="ISO currency code for the listing")
+    price.add_argument("--out", default="evidence/daily-price.json")
     check = sub.add_parser("preflight-csv", help="Check manual CSV inputs for required fields and obvious data-quality flags")
     check.add_argument("kind", choices=("universe", "prices", "financials")); check.add_argument("file"); check.add_argument("--out")
     args = parser.parse_args(argv)
@@ -67,6 +73,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "exchange-filing":
             result = download_exchange_filing(args.url, args.out_dir)
             _write_json(result, args.manifest)
+        elif args.command == "daily-price":
+            result = alpha_vantage_daily_price(args.symbol, args.ticker, args.exchange, args.currency)
+            _write_json(result, args.out)
         else:
             result = csv_preflight(args.file, args.kind)
             _write_json(result, args.out)

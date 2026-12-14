@@ -40,7 +40,7 @@ It separates a low share price from small market capitalization and from an unde
 1. Read the [portable skill instructions](SKILL.md).
 2. Choose **discover candidates**, **research a company**, or **compare a shortlist**.
 3. Provide a **country or exchange** and **investment horizon**. The workflow asks if either is missing.
-4. Pick [tool-enabled or manual mode](#choose-your-setup). The optional Python runtime retrieves SEC issuer filings/XBRL, downloads selected official NSE/BSE filing URLs, and checks manual CSVs.
+4. Pick [tool-enabled or manual mode](#choose-your-setup). The optional Python runtime retrieves SEC issuer filings/XBRL, selected official NSE/BSE filings, daily prices through a configured Alpha Vantage key, and checks manual CSVs.
 5. Review the cited evidence, data-quality flags, and [report template](references/report-template.md).
 
 > **Project homepage:** [Open the premium workflow guide](https://narayanwithme-gif.github.io/Master-Stock-Research-Skill/). Browse the [repository](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill) for source, issues, and releases.
@@ -73,10 +73,12 @@ python -m research_runtime.cli --help
 $env:SEC_USER_AGENT = "Your Project Name contact you@example.org"
 python -m research_runtime.cli sec-issuer NWPX --out evidence/nwpx.json --report evidence/nwpx.md
 python -m research_runtime.cli exchange-filing "https://www.bseindia.com/.../filing.pdf" --out-dir evidence/india
+$env:ALPHAVANTAGE_API_KEY = "your-provider-key"
+python -m research_runtime.cli daily-price NWPX --ticker NWPX --exchange NASDAQ --currency USD --out evidence/nwpx-price.json
 python -m research_runtime.cli preflight-csv prices prices.csv --out evidence/prices-preflight.json
 ```
 
-Use a real contact address in `SEC_USER_AGENT`, as required by SEC automated access guidance. The SEC adapter retrieves the SEC ticker directory, submissions history, and company XBRL facts. The NSE/BSE adapter downloads only a filing URL you select from the exchange; it does not crawl exchange pages or interpret the filing. Runtime output is a research input with limitations, not a completed recommendation. See [runtime and adapter guide](references/runtime.md).
+Use a real contact address in `SEC_USER_AGENT`, as required by SEC automated access guidance. The daily price adapter uses Alpha Vantage's documented end-of-day API and requires your own key; confirm ticker mapping, quote date, currency, coverage, and current provider terms. The SEC adapter retrieves the SEC ticker directory, submissions history, and company XBRL facts. The NSE/BSE adapter downloads only a filing URL you select from the exchange; it does not crawl exchange pages or interpret the filing. Runtime output is a research input with limitations, not a completed recommendation. See [runtime and adapter guide](references/runtime.md).
 
 <details>
 <summary><strong>Platform setup: ChatGPT, Claude, Gemini, Hermes, and Ollama</strong></summary>
@@ -120,7 +122,7 @@ Primary sources take priority: regulator filings, audited financial statements, 
 
 GitHub Actions validates schemas, representative valid/invalid inputs, runtime adapter unit tests, stale-price/liquidity/conflict checks, skill metadata, links, assets, issue forms, the PR template, support/funding statement, community documents, and homepage accessibility on each push and pull request. The compatibility guide distinguishes automated package checks from real platform smoke tests and untested platform-native integrations. Read the [CI workflow and platform evidence](validation/scenarios.md).
 
-Current release: [v1.2.0](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest) · [latest CI run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml)
+Current release: [v1.2.1](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/releases/latest) · [latest CI run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml)
 
 ## License and scope
 

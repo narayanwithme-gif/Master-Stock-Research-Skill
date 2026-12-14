@@ -9,6 +9,7 @@ GitHub Actions runs [`../.github/workflows/validate.yml`](../.github/workflows/v
 - Direct CSV and JSON validation for universe, prices, and financial input tables.
 - Unit checks for stale/future quotes, zero-volume and below-floor observations, conflicting reported figures, and missing required periods.
 - Unit checks for SEC response normalization, missing SEC contact identification, exchange-host allowlisting and raw artifact hashes, plus manual CSV stale-price/liquidity preflight.
+- Unit checks for Alpha Vantage daily-price normalization, caller-supplied currency/venue, provider error handling, and API-key redaction from output.
 - Required-section checks for both complete worked reports.
 - Agent Skill frontmatter, local Markdown links, and SVG XML parsing.
 - GitHub issue-form YAML structure, contributor and support documents, funding-status statement, PR template evidence/validation prompts, and homepage metadata/accessibility/anchors.
@@ -58,11 +59,12 @@ Status as of **December 14, 2026**. “Tested” is tied to named checks and evi
 
 | Capability | Status | Evidence / limit |
 |---|---|---|
-| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 15 Python unit tests, 4 schemas, Markdown links, issue forms, homepage links, and community document checks passed. See the [latest successful Actions run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml). |
+| Package schemas, fixtures, link checks, report structure, and quality helpers | **Tested locally and in GitHub Actions** | 18 Python unit tests, 4 schemas, Markdown links, issue forms, homepage links, and community document checks passed. See the [latest successful Actions run](https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml). |
 | Python runtime host integration | **Tested locally** | CLI commands ran with Python 3.11 on Windows. The package does not install a native ChatGPT/Claude/Gemini plugin or grant a model shell access. |
 | Runtime CLI and deterministic provider adapter tests | **Tested locally and in GitHub Actions** | `sec-issuer`, `exchange-filing`, and `preflight-csv`; mocked transport tests cover normalization, source retention, URL allowlist, raw hashes, and flags. CI tests do not establish live endpoint availability. |
 | Live SEC EDGAR data retrieval | **Tested** | See [`adapter-smoke-tests.md`](adapter-smoke-tests.md) for a dated, read-only retrieval and sanitized provenance. |
 | Live NSE/BSE selected-filing download | **Tested** | See [`adapter-smoke-tests.md`](adapter-smoke-tests.md); this verifies URL retrieval only, not completeness or PDF extraction. |
+| Alpha Vantage daily price adapter | **Documented but untested against a personal API key** | Deterministic response tests pass; the public demo key returned a demo-only notice. A real key and provider-covered symbol are required for live retrieval. No API key is stored in this repository. |
 | India exchange automated company facts/quote API | **Unsupported by built-in runtime** | Use the official filing links manually and bring a separately licensed provider for structured market data. No undocumented endpoints are called. |
 | ChatGPT-hosted tool-enabled smoke | **Tested in this session** | Current ChatGPT/Codex host read repository files and used web lookup to retrieve SEC/NSE and dated market-source material. This does not test the native ChatGPT Skills upload flow or another account's entitlements. |
 | ChatGPT native Skills / Project installation | **Documented but untested** | Account/workspace feature availability and upload behavior vary. |
