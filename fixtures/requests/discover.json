@@ -1,0 +1,18 @@
+{
+  "mode": "discover",
+  "target_market": "United States / Nasdaq",
+  "investment_horizon": "5 years",
+  "data_mode": "manual",
+  "as_of_date": "2026-12-14",
+  "universe_source": "User-supplied, explicitly limited test universe",
+  "screen": {
+    "market_cap_min": 300000000,
+    "market_cap_max": 2000000000,
+    "market_cap_currency": "USD",
+    "min_reporting_years": 3,
+    "min_average_daily_traded_value": 100000,
+    "liquidity_currency": "USD",
+    "max_quote_age_days": 5,
+    "exclude_otc": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "research",
+  "target_market": "United States / Nasdaq",
+  "investment_horizon": "5 years",
+  "data_mode": "manual",
+  "as_of_date": "2026-12-14",
+  "company": {"company_name": "Synthetic Test Issuer", "ticker": "TEST", "exchange": "NASDAQ", "identifier": "TEST-CIK"}
+}

@@ -1,0 +1,11 @@
+{
+  "mode": "compare",
+  "target_market": "India / NSE",
+  "investment_horizon": "7 years",
+  "data_mode": "manual",
+  "as_of_date": "2026-12-14",
+  "shortlist": [
+    {"company_name": "Synthetic Test Issuer A", "ticker": "TESTA", "exchange": "NSE"},
+    {"company_name": "Synthetic Test Issuer B", "ticker": "TESTB", "exchange": "NSE"}
+  ]
+}

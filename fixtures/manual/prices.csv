@@ -1,0 +1,2 @@
+ticker,exchange,date,currency,close,volume,source,source_url,price_type,timestamp,timezone,traded_value,spread,split_adjusted,shares_outstanding,shares_date
+TEST,NASDAQ,2026-12-11,USD,12.5,40000,Synthetic fixture source,https://example.com/synthetic-price,close,2026-12-11T16:00:00-05:00,America/New_York,500000,0.02,true,12000000,2026-12-01

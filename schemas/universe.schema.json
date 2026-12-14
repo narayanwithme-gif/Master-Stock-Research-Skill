@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/blob/main/schemas/universe.schema.json",
+  "title": "Universe input rows",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "company_name": {"type": "string", "minLength": 1},
+      "ticker": {"type": "string", "minLength": 1},
+      "exchange": {"type": "string", "minLength": 1},
+      "country": {"type": "string", "minLength": 2},
+      "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+      "security_type": {"type": "string", "minLength": 1},
+      "identifier": {"type": "string", "minLength": 1},
+      "sector": {"type": ["string", "null"]},
+      "share_class": {"type": ["string", "null"]},
+      "listing_status": {"type": ["string", "null"]},
+      "source_url": {"type": "string", "format": "uri"},
+      "as_of_date": {"type": "string", "format": "date"}
+    },
+    "required": ["company_name", "ticker", "exchange", "country", "currency", "security_type", "identifier", "source_url", "as_of_date"]
+  }
+}

@@ -1,0 +1,2 @@
+company_name,ticker,exchange,country,currency,security_type,identifier,sector,share_class,listing_status,source_url,as_of_date
+Synthetic Test Issuer,TEST,NASDAQ,United States,USD,common_stock,SYNTHETIC-TEST-001,Industrials,common,listed,https://example.com/synthetic-test-issuer,2026-12-14

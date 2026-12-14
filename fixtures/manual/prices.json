@@ -1,0 +1,20 @@
+[
+  {
+    "ticker": "TEST",
+    "exchange": "NASDAQ",
+    "date": "2026-12-11",
+    "currency": "USD",
+    "close": 12.5,
+    "volume": 40000,
+    "source": "Synthetic fixture source",
+    "source_url": "https://example.com/synthetic-price",
+    "price_type": "close",
+    "timestamp": "2026-12-11T16:00:00-05:00",
+    "timezone": "America/New_York",
+    "traded_value": 500000,
+    "spread": 0.02,
+    "split_adjusted": true,
+    "shares_outstanding": 12000000,
+    "shares_date": "2026-12-01"
+  }
+]

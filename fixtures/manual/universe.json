@@ -1,0 +1,16 @@
+[
+  {
+    "company_name": "Synthetic Test Issuer",
+    "ticker": "TEST",
+    "exchange": "NASDAQ",
+    "country": "United States",
+    "currency": "USD",
+    "security_type": "common_stock",
+    "identifier": "SYNTHETIC-TEST-001",
+    "sector": "Industrials",
+    "share_class": "common",
+    "listing_status": "listed",
+    "source_url": "https://example.com/synthetic-test-issuer",
+    "as_of_date": "2026-12-14"
+  }
+]

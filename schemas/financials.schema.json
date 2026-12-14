@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/blob/main/schemas/financials.schema.json",
+  "title": "Financial and ownership input rows",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ticker": {"type": "string", "minLength": 1},
+      "exchange": {"type": "string", "minLength": 1},
+      "period_start": {"type": ["string", "null"], "format": "date"},
+      "period_end": {"type": "string", "format": "date"},
+      "filing_date": {"type": "string", "format": "date"},
+      "statement": {"type": "string", "enum": ["income", "balance_sheet", "cash_flow", "ownership", "corporate_action", "auditor", "other"]},
+      "metric": {"type": "string", "minLength": 1},
+      "value": {"type": ["number", "null"]},
+      "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+      "unit": {"type": "string", "minLength": 1},
+      "basis": {"type": "string", "enum": ["consolidated", "standalone", "issuer-reported-segment", "not-applicable", "other"]},
+      "source": {"type": "string", "minLength": 1},
+      "source_url": {"type": "string", "format": "uri"},
+      "source_page": {"type": ["string", "integer", "null"]},
+      "reported_or_derived": {"type": ["string", "null"], "enum": ["reported", "derived", null]},
+      "notes": {"type": ["string", "null"]}
+    },
+    "required": ["ticker", "exchange", "period_end", "filing_date", "statement", "metric", "value", "currency", "unit", "basis", "source", "source_url"]
+  }
+}

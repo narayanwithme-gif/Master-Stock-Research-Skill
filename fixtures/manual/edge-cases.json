@@ -1,0 +1,23 @@
+{
+  "as_of_date": "2026-12-14",
+  "max_quote_age_days": 5,
+  "minimum_traded_value": 100000,
+  "prices": [
+    {
+      "ticker": "STALE",
+      "exchange": "NASDAQ",
+      "date": "2026-11-01",
+      "currency": "USD",
+      "close": 1.0,
+      "volume": 0,
+      "source": "Synthetic fixture source",
+      "source_url": "https://example.com/synthetic-stale",
+      "price_type": "close",
+      "traded_value": 0
+    }
+  ],
+  "financials": [
+    {"ticker":"CONFLICT","exchange":"NASDAQ","period_end":"2026-09-30","statement":"income","metric":"revenue","currency":"USD","unit":"USD","basis":"consolidated","value":1000000,"source":"Synthetic source A"},
+    {"ticker":"CONFLICT","exchange":"NASDAQ","period_end":"2026-09-30","statement":"income","metric":"revenue","currency":"USD","unit":"USD","basis":"consolidated","value":1200000,"source":"Synthetic source B"}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/blob/main/schemas/research-request.schema.json",
+  "title": "Master Stock Research Skill request",
+  "description": "Machine-readable request format for discover, research, and compare workflows.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": {"type": "string", "enum": ["discover", "research", "compare"]},
+    "target_market": {"type": "string", "minLength": 2, "description": "Country, exchange, or explicitly defined cross-market universe."},
+    "investment_horizon": {"type": "string", "minLength": 2},
+    "data_mode": {"type": "string", "enum": ["tool_enabled", "manual"], "default": "manual"},
+    "as_of_date": {"type": "string", "format": "date"},
+    "universe_source": {"type": "string", "minLength": 2},
+    "company": {"$ref": "#/$defs/company"},
+    "shortlist": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/company"}},
+    "screen": {"$ref": "#/$defs/screen"},
+    "notes": {"type": "string"}
+  },
+  "required": ["mode", "target_market", "investment_horizon"],
+  "allOf": [
+    {"if": {"properties": {"mode": {"const": "discover"}}, "required": ["mode"]}, "then": {"required": ["universe_source", "screen"]}},
+    {"if": {"properties": {"mode": {"const": "research"}}, "required": ["mode"]}, "then": {"required": ["company"]}},
+    {"if": {"properties": {"mode": {"const": "compare"}}, "required": ["mode"]}, "then": {"required": ["shortlist"]}}
+  ],
+  "$defs": {
+    "company": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "company_name": {"type": "string", "minLength": 1},
+        "ticker": {"type": "string", "minLength": 1},
+        "exchange": {"type": "string", "minLength": 1},
+        "identifier": {"type": "string", "minLength": 1}
+      },
+      "anyOf": [{"required": ["ticker", "exchange"]}, {"required": ["company_name"]}]
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "market_cap_min": {"type": "number", "minimum": 0},
+        "market_cap_max": {"type": "number", "exclusiveMinimum": 0},
+        "market_cap_currency": {"type": "string", "minLength": 3, "maxLength": 3},
+        "min_reporting_years": {"type": "integer", "minimum": 0},
+        "min_average_daily_traded_value": {"type": "number", "minimum": 0},
+        "liquidity_currency": {"type": "string", "minLength": 3, "maxLength": 3},
+        "max_quote_age_days": {"type": "integer", "minimum": 0},
+        "exclude_otc": {"type": "boolean"},
+        "other_rules": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

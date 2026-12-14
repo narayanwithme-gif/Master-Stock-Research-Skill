@@ -1,0 +1,2 @@
+ticker,exchange,period_start,period_end,filing_date,statement,metric,value,currency,unit,basis,source,source_url,source_page,reported_or_derived,notes
+TEST,NASDAQ,2026-01-01,2026-09-30,2026-11-05,cash_flow,operating_cash_flow,15000000,USD,USD,consolidated,Synthetic fixture filing,https://example.com/synthetic-filing,17,reported,"Synthetic test data; not a real issuer or filing."

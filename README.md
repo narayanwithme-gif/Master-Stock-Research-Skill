@@ -7,6 +7,7 @@
     <a href="SKILL.md"><img alt="Portable skill" src="https://img.shields.io/badge/Portable-Agent%20Skill-173B38?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
     <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-C89B55?style=for-the-badge"></a>
     <a href="references/source-adapters.md"><img alt="US and India sources" src="https://img.shields.io/badge/Markets-US%20%2B%20India-294C67?style=for-the-badge"></a>
+    <a href="https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml"><img alt="CI validation" src="https://github.com/narayanwithme-gif/Master-Stock-Research-Skill/actions/workflows/validate.yml/badge.svg"></a>
     <img alt="Research only" src="https://img.shields.io/badge/Focus-Research%20only-49566A?style=for-the-badge">
   </p>
 
@@ -75,19 +76,21 @@ Follow the platform-specific installation and capability notes in [`references/p
 | [`references/screening-criteria.md`](references/screening-criteria.md) | Configurable thresholds and evidence-based flags |
 | [`references/source-adapters.md`](references/source-adapters.md) | US SEC EDGAR and India NSE/BSE sources; provider extension contract |
 | [`references/data-contract.md`](references/data-contract.md) | CSV fields for manual analysis and provider adapters |
+| [`schemas/`](schemas/) | Machine-readable request and CSV-row JSON Schemas |
+| [`fixtures/`](fixtures/) | Synthetic valid and edge-case request/data fixtures |
 | [`references/platform-setup.md`](references/platform-setup.md) | ChatGPT, Claude, Gemini, Hermes Agent, and Ollama setup |
 | [`references/report-template.md`](references/report-template.md) | Plain-English research and comparison report structure |
 | [`references/reuse-and-attribution.md`](references/reuse-and-attribution.md) | Reviewed repositories, dependencies, licenses, and reuse notes |
-| [`examples/worked-examples.md`](examples/worked-examples.md) | US and India worked examples with dated evidence |
-| [`validation/scenarios.md`](validation/scenarios.md) | Normal and edge cases; tested, documented, and unsupported capabilities |
+| [`examples/worked-examples.md`](examples/worked-examples.md) | Index to complete US and India research reports |
+| [`validation/scenarios.md`](validation/scenarios.md) | CI checks, scenario coverage, platform test evidence, and support status |
 
 ## Source standards
 
 Primary sources take priority: regulator filings, audited financial statements, and exchange disclosures. Market data must state its source, currency, exchange, and as-of date. The US and India guides start with [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces), [NSE filings](https://www.nseindia.com/companies-listing/corporate-filings-announcements), and [BSE corporate filings](https://www.bseindia.com/corporates/corporatefilings.html).
 
-## Compatibility and validation
+## CI and compatibility
 
-The Markdown skill package passes the Agent Skills format validator. The validation guide labels the core workflow **tested**, while named platform and market adapters are **documented but untested**. Bare Ollama without a tool-capable host is **unsupported** for tool-enabled research. Read the [compatibility table and scenario notes](validation/scenarios.md) for limits.
+GitHub Actions validates schemas, representative valid/invalid inputs, stale-price/liquidity/conflict checks, skill metadata, local links, and SVG assets on each push and pull request. The compatibility guide distinguishes automated package checks from real platform smoke tests and untested platform-native integrations. Read the [CI workflow and platform evidence](validation/scenarios.md).
 
 ## License and scope
 

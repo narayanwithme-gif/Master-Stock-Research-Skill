@@ -2,6 +2,8 @@
 
 Use UTF-8 CSV with one header row. Keep original source files unchanged and cite their filename and page/row in the output. Dates use ISO `YYYY-MM-DD`; timestamps use ISO 8601 with timezone. Do not mix units in a column.
 
+For machine validation, use the JSON Schemas in [`../schemas/`](../schemas/). They define equivalent JSON arrays of row objects for the three CSV tables and a mode-specific request object. The JSON fixtures in [`../fixtures/`](../fixtures/) are synthetic test data, not real company data. Validate a JSON input with `python scripts/validate_inputs.py --schema schemas/prices.schema.json prices.json`, or a CSV directly with `python scripts/validate_inputs.py --csv --schema schemas/prices.schema.json prices.csv`, after installing `requirements-dev.txt`.
+
 ## `universe.csv` (one security per row)
 
 Required: `company_name,ticker,exchange,country,currency,security_type,identifier`

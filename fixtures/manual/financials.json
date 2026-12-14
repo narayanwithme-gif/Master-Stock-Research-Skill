@@ -1,0 +1,20 @@
+[
+  {
+    "ticker": "TEST",
+    "exchange": "NASDAQ",
+    "period_start": "2026-01-01",
+    "period_end": "2026-09-30",
+    "filing_date": "2026-11-05",
+    "statement": "cash_flow",
+    "metric": "operating_cash_flow",
+    "value": 15000000,
+    "currency": "USD",
+    "unit": "USD",
+    "basis": "consolidated",
+    "source": "Synthetic fixture filing",
+    "source_url": "https://example.com/synthetic-filing",
+    "source_page": 17,
+    "reported_or_derived": "reported",
+    "notes": "Synthetic test data; not a real issuer or filing."
+  }
+]

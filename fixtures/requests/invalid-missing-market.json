@@ -1,0 +1,5 @@
+{
+  "mode": "research",
+  "investment_horizon": "5 years",
+  "company": {"ticker": "TEST", "exchange": "NASDAQ"}
+}
